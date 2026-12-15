@@ -1,0 +1,1 @@
+{"v":5,"entries":{"foundry-selection-guide--protein-gel-demo":{"type":"story","subtype":"story","id":"foundry-selection-guide--protein-gel-demo","name":"Protein Gel Selection Guide","title":"Foundry/Selection guide","importPath":"./src/features/workspace/Workspace.selectionGuideDemo.stories.tsx","tags":["dev","test","manifest"],"exportName":"ProteinGelDemo"}}}
