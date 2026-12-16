@@ -1,0 +1,139 @@
+/* The instrument tools' shared Foundry layer, on the design system. Shared unmodified by
+   every tool package (spectraviewer, lc-gradient, hplc-capacity): edit one, copy to all three.
+
+   Values come from foundry-system.css, generated from the same token JSON as the app's
+   tokens.system.css (npm run tokens:build), so a token change reaches the tools too. The old
+   --fdy-* names stay as aliases because each tool's own app.css reads them. Rules copy the
+   app's primitives in src/components/ui/ui.css and name the one they follow. */
+@import url("../foundry-system.css");
+
+:root {
+  color-scheme: light;
+  --fdy-red: var(--button-primary-bg); --fdy-red-hover: var(--button-primary-bg-hover); --fdy-red-pressed: var(--button-pressed-bg);
+  --fdy-ink: var(--text-primary); --fdy-secondary: var(--text-secondary); --fdy-muted: var(--text-subtle);
+  --fdy-canvas: var(--layer-default); --fdy-surface: var(--layer-white); --fdy-subtle: var(--layer-secondary);
+  --fdy-border: var(--border-subtle); --fdy-border-strong: var(--border-strong);
+  --fdy-error-bg: var(--status-danger-surface); --fdy-error: var(--status-danger-ink); --fdy-blue: var(--status-info);
+  --fdy-radius-sm: var(--radius-4); --fdy-radius-md: var(--radius-8); --fdy-radius-lg: var(--radius-12); --fdy-radius-xl: var(--radius-16);
+  --fdy-radius-pill: var(--radius-full); --fdy-shadow-xs: var(--shadow-sm); --fdy-shadow-sm: var(--shadow-md);
+  --fdy-font: var(--font-primary);
+  --fdy-space-1: var(--gap-xs); --fdy-space-2: var(--gap-sm); --fdy-space-3: var(--gap-md); --fdy-space-4: var(--gap-lg);
+  --fdy-space-5: var(--gap-xl); --fdy-space-6: var(--gap-2xl); --fdy-space-8: var(--gap-3xl); --fdy-space-10: var(--gap-4xl);
+  --fdy-space-12: var(--gap-5xl); --fdy-space-16: 64px;
+  /* Control heights live in the app's legacy tokens.css (not in the system set yet): sm 32, lg 44. */
+  --fdy-control-sm: 32px; --fdy-control-lg: 44px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--layer-default); color: var(--text-primary); font: var(--type-weight-regular) var(--type-m-size)/var(--type-m-leading) var(--font-primary); -webkit-font-smoothing: antialiased; }
+button, input, select, textarea { font: inherit; }
+button, a, input, select, textarea, summary { touch-action: manipulation; }
+/* Links read as the product's do: ink, underlined, red on hover (--text-link-hover). */
+a { color: var(--text-primary); text-underline-offset: 3px; overflow-wrap: anywhere; }
+a:hover { color: var(--text-link-hover); }
+/* Focus: ui.css .button:focus-visible — 2px action/primary, 2px gap. */
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible { outline: 2px solid var(--action-primary); outline-offset: 2px; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; opacity: .42; pointer-events: none; }
+.skip-link { position: absolute; left: var(--gap-lg); top: -100px; z-index: 100; background: var(--layer-white); padding: var(--gap-md) var(--gap-xl); border-radius: var(--radius-8); }
+.skip-link:focus { top: var(--gap-md); }
+
+/* Page chrome (hidden when the tool is embedded in Foundry). */
+.app-header { background: var(--layer-white); border-bottom: 1px solid var(--border-subtle); }
+.header-inner { max-width: 1280px; margin: auto; min-height: 72px; padding: var(--gap-lg) var(--gap-3xl); display: flex; justify-content: space-between; align-items: center; gap: var(--gap-2xl); }
+.brand-lockup { display: flex; align-items: center; gap: var(--gap-lg); color: var(--text-primary); }
+.brand-word { font-size: var(--type-l-size); line-height: var(--type-l-leading); font-weight: var(--type-weight-regular); }
+.brand-divider { height: var(--gap-2xl); width: 1px; background: var(--border-strong); }
+.brand-context { font-size: var(--type-s-size); line-height: var(--type-s-leading); color: var(--text-secondary); }
+/* A count or code chip: the card kind pill's shape in the neutral fill. */
+.tool-code { font-size: var(--type-xs-size); line-height: var(--type-xs-leading); border-radius: var(--radius-full); padding: var(--gap-xs) var(--gap-sm); background: var(--layer-secondary); color: var(--text-secondary); }
+.app-main { max-width: 1280px; margin: auto; padding: var(--gap-5xl) var(--gap-3xl) 64px; }
+.intro { max-width: 850px; margin-bottom: var(--gap-3xl); }
+/* Label above a group (.materials-pane__intro dt): sentence case, never capitals (style-guide rule 1). */
+.eyebrow { margin: 0 0 var(--gap-md); color: var(--text-subtle); font-size: var(--type-s-size); line-height: var(--type-s-leading); font-weight: var(--type-weight-regular); }
+
+/* Headings are regular weight, as every heading in the app is (design-fidelity rule 3). */
+h1 { font-size: var(--type-xl-size); line-height: var(--type-xl-leading); letter-spacing: -.01em; margin: 0 0 var(--gap-lg); font-weight: var(--type-weight-regular); }
+h2 { font-size: var(--type-l-size); line-height: var(--type-l-leading); margin: 0 0 var(--gap-lg); font-weight: var(--type-weight-regular); }
+h3 { font-size: var(--type-m-size); line-height: var(--type-m-leading); margin: 0 0 var(--gap-md); font-weight: var(--type-weight-regular); }
+p { margin: 0 0 var(--gap-lg); }
+.lede { font-size: var(--type-m-size); line-height: var(--type-m-leading); color: var(--text-secondary); margin: 0; max-width: 760px; }
+
+/* Surfaces: white cards with the subtle border and radius 12 (.workspace-card, PanelSection). */
+.workspace { background: var(--layer-white); border: 1px solid var(--border-subtle); border-radius: var(--radius-12); box-shadow: var(--shadow-md); overflow: hidden; }
+.workspace-toolbar { padding: var(--gap-xl) var(--gap-2xl); border-bottom: 1px solid var(--border-subtle); display: flex; justify-content: space-between; align-items: center; gap: var(--gap-lg); flex-wrap: wrap; }
+.workspace-toolbar h2 { margin: 0; font-size: var(--type-m-size); line-height: var(--type-m-leading); }
+.workspace-body { padding: var(--gap-3xl); }
+.panel { border: 1px solid var(--border-subtle); border-radius: var(--radius-12); padding: var(--gap-2xl); background: var(--layer-white); }
+.panel-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap-2xl); }
+
+/* Fields: ui.css Field + TextInput — label type/s regular secondary, 48px field, radius 8,
+   border/strong, border/heavy on hover, the pressed-outline ink on focus. */
+.field { margin: 0 0 var(--gap-2xl); }
+label, .field-label { display: block; margin: 0 0 var(--gap-sm); font-size: var(--type-s-size); line-height: var(--type-s-leading); font-weight: var(--type-weight-regular); color: var(--text-secondary); }
+input:not([type=checkbox]):not([type=radio]), select, textarea {
+  width: 100%; min-height: 48px; border: 1px solid var(--border-strong); border-radius: var(--radius-8);
+  padding: var(--gap-md); color: var(--text-primary); background: var(--layer-white);
+  font-size: var(--type-m-size); line-height: var(--type-m-leading);
+  transition: border-color var(--duration-fast), box-shadow var(--duration-fast);
+}
+input:not([type=checkbox]):not([type=radio]):hover, select:hover, textarea:hover { border-color: var(--border-heavy); }
+input:not([type=checkbox]):not([type=radio]):focus, select:focus, textarea:focus { border-color: var(--button-outline-pressed-border); box-shadow: var(--shadow-sm); outline: 0; }
+input[aria-invalid=true], textarea[aria-invalid=true] { border-color: var(--border-danger); background: var(--status-danger-surface); }
+input[readonly] { background: var(--layer-secondary); }
+input[type=checkbox], input[type=radio] { accent-color: var(--action-secondary); }
+.help, .hint { font-size: var(--type-s-size); line-height: var(--type-s-leading); color: var(--text-subtle); margin: var(--gap-sm) 0 0; }
+
+/* Buttons: ui.css Button. Pills, regular weight; lg 44, sm 32 at type/s. */
+.actions { display: flex; gap: var(--gap-sm); align-items: center; flex-wrap: wrap; }
+.button, button.primary, button.secondary, button.outline {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--gap-sm);
+  min-height: var(--fdy-control-lg); padding: 0 var(--gap-xl);
+  border: 1px solid transparent; border-radius: var(--radius-full);
+  font-size: var(--type-m-size); line-height: var(--type-m-leading); font-weight: var(--type-weight-regular);
+  text-decoration: none; transition: color var(--duration-fast), background var(--duration-fast), border-color var(--duration-fast);
+}
+.button.primary, button.primary { border-color: var(--button-primary-bg); background: var(--button-primary-bg); color: var(--text-on-color); }
+.button.primary:hover, button.primary:hover { border-color: var(--button-primary-bg-hover); background: var(--button-primary-bg-hover); }
+.button.primary:active, button.primary:active { border-color: var(--button-pressed-bg); background: var(--button-pressed-bg); }
+.button.secondary, button.secondary { border-color: var(--button-secondary-bg); background: var(--button-secondary-bg); color: var(--button-secondary-text); }
+.button.secondary:hover, button.secondary:hover { border-color: var(--button-secondary-bg-hover); background: var(--button-secondary-bg-hover); }
+.button.secondary:active, button.secondary:active { border-color: var(--button-secondary-pressed-bg); background: var(--button-secondary-pressed-bg); }
+.button.outline, button.outline { border-color: var(--button-outline-border); background: transparent; color: var(--text-secondary); }
+.button.outline:hover, button.outline:hover { border-color: var(--button-outline-border-hover); background: var(--button-outline-bg-hover); color: var(--text-primary); }
+.button.outline:active, button.outline:active { border-color: var(--button-outline-pressed-border); background: var(--button-outline-pressed-bg); color: var(--text-primary); }
+.button.small, button.small { min-height: var(--fdy-control-sm); padding: 0 var(--gap-md); gap: var(--gap-xs); font-size: var(--type-s-size); line-height: var(--type-s-leading); }
+/* Tabs hold a selected state, so they are selectable controls: radius 8, filter fill scale
+   (rest transparent, hover --layer-pressed, selected --button-outline-pressed-bg), no border. */
+[role=tab].outline, [role=tab].button.outline { border-color: transparent; border-radius: var(--radius-8); color: var(--text-secondary); }
+[role=tab].outline:hover { border-color: transparent; background: var(--layer-pressed); color: var(--text-primary); }
+[role=tab].outline[aria-selected=true], [role=tab].outline.active-tab { border-color: transparent !important; background: var(--button-outline-pressed-bg) !important; color: var(--text-primary); }
+
+/* Results: a label, then the quantity — bold is for quantities (design-fidelity). */
+.results { margin-top: var(--gap-2xl); border-top: 1px solid var(--border-subtle); padding-top: var(--gap-2xl); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap-lg); }
+.result-label { color: var(--text-subtle); font-size: var(--type-s-size); line-height: var(--type-s-leading); display: block; margin-bottom: var(--gap-sm); }
+.result-value { display: block; font-size: var(--type-xxl-size); line-height: var(--type-xxl-leading); letter-spacing: -.02em; font-weight: var(--type-weight-bold); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.unit { font-size: var(--type-s-size); font-weight: var(--type-weight-regular); color: var(--text-secondary); }
+
+/* Messages: the status surfaces and inks. */
+.message { font-size: var(--type-s-size); line-height: var(--type-s-leading); margin: var(--gap-lg) 0 0; padding: var(--gap-md) var(--gap-lg); border-radius: var(--radius-8); background: var(--layer-secondary); }
+.message.error { background: var(--status-danger-surface); color: var(--status-danger-ink); border: 1px solid var(--border-danger-subtle); }
+.message.note { background: var(--status-note-surface); color: var(--status-note-ink); border: 1px solid var(--status-warning-border); }
+.support { margin-top: var(--gap-3xl); border: 1px solid var(--border-subtle); border-radius: var(--radius-12); background: var(--layer-white); padding: var(--gap-2xl); }
+.support summary { font-size: var(--type-s-size); line-height: var(--type-s-leading); font-weight: var(--type-weight-regular); cursor: pointer; }
+.support[open] summary { margin-bottom: var(--gap-xl); }
+.support p, .support li { font-size: var(--type-s-size); line-height: var(--type-s-leading); color: var(--text-secondary); }
+.formula { font-family: var(--font-primary); font-variant-numeric: tabular-nums; display: block; padding: var(--gap-lg); border-radius: var(--radius-8); background: var(--layer-default); margin: var(--gap-lg) 0; }
+.app-footer { max-width: 1280px; margin: auto; padding: var(--gap-2xl) var(--gap-3xl); border-top: 1px solid var(--border-subtle); font-size: var(--type-xs-size); line-height: var(--type-xs-leading); color: var(--text-subtle); }
+[hidden] { display: none !important; }
+@media (max-width: 760px) {
+  .header-inner { padding: var(--gap-lg) var(--gap-xl); gap: var(--gap-md); } .brand-context, .brand-divider { display: none; }
+  .app-main { padding: var(--gap-3xl) var(--gap-xl) var(--gap-5xl); } .workspace-body { padding: var(--gap-xl); } .workspace-toolbar { padding: var(--gap-lg) var(--gap-xl); }
+  .panel-grid, .results { grid-template-columns: 1fr; } .panel { padding: var(--gap-xl); }
+  h1 { font-size: var(--type-l-size); line-height: var(--type-l-leading); }
+  .result-value { font-size: var(--type-xl-size); line-height: var(--type-xl-leading); } .app-footer, .support { padding: var(--gap-xl); }
+}
+@media print {
+  body { background: white; } .app-header, .actions, .app-footer, .skip-link { display: none; }
+  .app-main { padding: 0; } .workspace, .panel, .support { box-shadow: none; break-inside: avoid; }
+  .panel-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

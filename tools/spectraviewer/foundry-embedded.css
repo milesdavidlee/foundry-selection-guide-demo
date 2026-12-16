@@ -1,0 +1,252 @@
+@import url("../chart-select.css");
+
+body > header, body > footer, .intro, #graph-area { display: none; }
+main.app-main { padding: 0; max-width: none; }
+.workspace { box-shadow: none; border: 0; border-radius: 0; }
+.workspace-toolbar, .workspace-body { padding: 12px 0; }
+.panel, .support, .full-plot-panel { padding: 16px; }
+.support, dialog, input:not([type=checkbox]):not([type=radio]), select, textarea,
+#fullscreen-dialog .dialog-header, .skip-link { background: var(--fdy-surface); }
+input, select, textarea, button, dialog { color-scheme: inherit; }
+.message.error, td.warning, .source-gap { color: var(--fdy-error); }
+
+/* The evidence pane owns the navigation and actions. Keep the original editor
+   and its handlers for the catalog, instrument settings, reports and dialogs. */
+.foundry-host-toolbar :is(.workspace-toolbar, .chart-toolbar, #reset-dyes) { display: none; }
+/* Match the host pane's small body and section-heading styles inside the iframe. */
+:root {
+  --control-type: 400 12px/17px var(--fdy-font);
+  --control-label: 500 12px/17px var(--fdy-font);
+  --section-title: 500 14px/20px var(--fdy-font);
+}
+body { font: var(--control-type); }
+:is(button, input, select, textarea, summary):focus-visible {
+  outline: 2px solid var(--fdy-filter-ink, var(--fdy-blue));
+  outline-offset: -2px;
+}
+.workspace-body { padding: 12px 0 4px; }
+.workspace { overflow: visible; }
+.panel, .support { padding: 0; border: 0; border-radius: 0; }
+.spectra-editor { margin-top: 0; }
+.optics-editor, .support { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--fdy-divider, var(--fdy-border)); }
+.section-bar, .dialog-header { gap: 6px 12px; margin-bottom: 10px; }
+h2, .section-bar h2, .dialog-header h2 { font: var(--section-title); }
+h3, .support summary { font: var(--control-label); }
+.tool-code { border: 0; padding: 0; color: var(--fdy-muted); font: 12px/16px var(--fdy-font); }
+label, .field-label { margin: 0 0 4px; color: var(--fdy-secondary); font: var(--control-label); }
+.field { margin-bottom: 8px; }
+.app-main :is(input:not([type=checkbox],[type=radio],[type=range]), select, textarea),
+dialog :is(input:not([type=checkbox],[type=radio],[type=range]), select, textarea) {
+  min-height: 30px; max-width: 100%; padding-block: 4px; padding-inline-start: 8px;
+  border-radius: 6px; font: var(--control-type);
+}
+.app-main input:not([type=checkbox]):not([type=radio]):not([type=range]),
+dialog input:not([type=checkbox]):not([type=radio]):not([type=range]),
+.app-main select, dialog select, .app-main textarea, dialog textarea { font-size: 12px; line-height: 17px; }
+button:is(.primary,.secondary,.outline), a.button {
+  min-height: 28px; padding: 4px 9px; border-radius: 6px; font: var(--control-type);
+}
+.actions, .global-dye-controls, .workspace-toolbar .actions { gap: 4px 8px; }
+.add-row { align-items: flex-end; gap: 8px; margin: 8px 0 12px; }
+.add-row .field, .row-main .field { min-width: min(105px,100%); flex: 1 1 105px; }
+.spectra-editor .add-row .field select { width: 100%; }
+.global-dye-controls, .optics-tabs { margin-bottom: 8px; }
+.global-dye-controls .check, .row-main .check, .check-grid .check { margin: 0; font: var(--control-type); gap: 4px; }
+.check input { margin: 0; }
+.selected-row { padding: 8px 0; }
+.selected-row .row-main { gap: 4px 8px; }
+.dye-name { min-width: 76px; font: var(--control-label); }
+.color-dot { width: 8px; height: 8px; margin-right: 6px; }
+.source-note, .hint, .help { margin-top: 4px; font: var(--control-type); }
+.optical-fields, .product-filters, .check-grid, .range-fields { gap: 8px; margin: 8px 0; }
+.check-grid, .range-fields, .product-filters { grid-template-columns: repeat(auto-fit,minmax(min(120px,100%),1fr)); }
+.full-plot-panel, dialog { padding: 12px; }
+.dialog-actions { margin: 10px 0; }
+#display-settings { margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--fdy-divider, var(--fdy-border)); }
+table { font-size: 12px; }
+td, th { border-bottom-color: var(--fdy-divider, var(--fdy-border)); padding: 6px 8px; }
+.product-card { border-top-color: var(--fdy-divider, var(--fdy-border)); padding: 8px 0; gap: 8px; }
+@media (pointer: coarse) {
+  button:is(.primary,.secondary,.outline), a.button { min-height: 32px; }
+  .app-main :is(input:not([type=checkbox],[type=radio]),select), dialog select { min-height: 32px; }
+}
+
+.row-main button:is([data-change-dye], [data-remove-dye]), #reset-dyes, #expand-optics {
+  border-color: transparent;
+  color: var(--fdy-secondary);
+}
+.row-main button:is([data-change-dye], [data-remove-dye]):hover, #reset-dyes:hover, #expand-optics:hover {
+  color: var(--fdy-ink);
+  background: var(--fdy-subtle);
+}
+#reset-dyes { margin-inline-start: auto; }
+@media (max-width: 360px) {
+  .spectra-editor .add-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+  .spectra-editor .add-row .field:first-child { grid-column: 1 / -1; }
+  .section-bar .actions { gap: 4px; }
+  #dye-rows .row-main {
+    display: grid;
+    grid-template-columns: auto auto minmax(0,1fr) auto auto;
+    grid-template-areas: "name name name change remove" "show ex em . .";
+    gap: 2px 6px;
+  }
+  #dye-rows .dye-name { grid-area: name; }
+  #dye-rows [data-change-dye] { grid-area: change; }
+  #dye-rows [data-remove-dye] { grid-area: remove; }
+  #dye-rows .check:nth-of-type(1) { grid-area: show; }
+  #dye-rows .check:nth-of-type(2) { grid-area: ex; }
+  #dye-rows .check:nth-of-type(3) { grid-area: em; }
+}
+
+.foundry-host-toolbar .spectra-editor, .embedded-optics .section-bar h2 { display: none; }
+.embedded-optics, .support { margin: 0; padding: 0; border-top: 1px solid var(--fdy-divider, var(--fdy-border)); }
+.embedded-optics > summary, .support > summary {
+  list-style: none; display: flex; align-items: center; justify-content: space-between;
+  min-height: 38px; gap: 8px; cursor: pointer; font: var(--control-label);
+}
+:is(.embedded-optics,.support) > summary::-webkit-details-marker { display: none; }
+:is(.embedded-optics,.support) > summary::after {
+  content: ""; flex: none; width: 6px; height: 6px; margin-inline-end: 4px;
+  border: solid var(--fdy-secondary); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg);
+}
+:is(.embedded-optics,.support)[open] > summary::after { transform: rotate(225deg); }
+.embedded-optics .optics-editor { margin: 0; padding: 4px 0 12px; border: 0; }
+.foundry-host-toolbar .workspace-body { padding-top: 0; padding-bottom: 0; }
+
+/* Page sections own the gaps. Individual fields keep labels near their controls. */
+:is(#spillover-page, #products-page):not([hidden]) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--fdy-space-3);
+  padding-block: var(--fdy-space-4);
+}
+:is(#spillover-page, #products-page) > * { margin: 0; }
+#spillover-page > .hint { margin-top: calc(-1 * var(--fdy-space-1)); }
+#spillover-page .range-fields {
+  grid-template-columns: repeat(auto-fit, minmax(min(164px, 100%), 1fr));
+  gap: var(--fdy-space-3) var(--fdy-space-4);
+}
+#spillover-page .range-fields > div:has(#threshold) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 4ch;
+  align-content: start;
+  align-items: center;
+  column-gap: var(--fdy-space-2);
+}
+label[for="threshold"] { grid-column: 1 / -1; }
+#threshold {
+  width: 100%; min-width: 0; min-height: 30px;
+  margin: 0; padding: 0; border: 0; background: transparent;
+  accent-color: var(--fdy-filter-ink, var(--fdy-blue));
+}
+#threshold-value { text-align: end; font-variant-numeric: tabular-nums; }
+.message, .support p, .support li, .product-card p { font: var(--control-type); }
+.message { padding: var(--fdy-space-2) var(--fdy-space-3); }
+.message:empty { display: none; }
+#spillover-table .message { margin: 0; }
+.product-card a { font: var(--control-label); }
+.support[open] summary, .support p { margin-bottom: var(--fdy-space-2); }
+dialog h3 { margin-block: var(--fdy-space-4) var(--fdy-space-2); }
+
+html[data-chart-pointer] :focus { outline: none; }
+
+/* The instrument and each optical channel have their own compact editor. */
+.embedded-optics .section-bar[hidden], .embedded-optics button[hidden] { display: none; }
+.embedded-instrument > summary, .embedded-optic > summary {
+  display: flex; align-items: center; gap: var(--fdy-space-2);
+  min-height: 32px; cursor: pointer; list-style: none; font: var(--control-label);
+}
+:is(.embedded-instrument, .embedded-optic) > summary::-webkit-details-marker { display: none; }
+:is(.embedded-instrument, .embedded-optic) > summary::after {
+  content: ""; width: 5px; height: 5px; flex: none; margin-inline: 2px 4px;
+  border: solid var(--fdy-muted); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg);
+}
+:is(.embedded-instrument, .embedded-optic)[open] > summary::after { transform: rotate(225deg); }
+.embedded-instrument #instrument-name, .optic-reading {
+  margin: 0 0 0 auto; color: var(--fdy-muted); font: var(--control-type);
+  font-variant-numeric: tabular-nums; text-align: end;
+}
+.embedded-optics .optics-tabs { gap: var(--fdy-space-1); margin: 4px 0 8px; }
+.embedded-optics .optics-tabs button {
+  min-height: 26px; padding: 3px 8px; border: 0; border-radius: var(--fdy-radius-pill); color: var(--fdy-secondary);
+}
+.embedded-optics .optics-tabs [aria-selected=true] {
+  background: var(--fdy-filter-fill) !important; color: var(--fdy-filter-ink);
+}
+.embedded-optic { border-top: 1px solid var(--fdy-divider, var(--fdy-border)); }
+.embedded-optic .selected-row { padding: 8px 0 12px; border: 0; }
+.embedded-optic .row-main {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(128px, 100%), 148px));
+  justify-content: start;
+  align-items: end;
+  gap: 8px 12px;
+}
+.embedded-optic .row-main .field { min-width: 0; margin: 0; }
+.embedded-optic .field label { display: block; margin: 0; line-height: 17px; }
+.foundry-chart-fields .embedded-optic .row-main .field :is(input, select) {
+  display: block; width: 100%; height: 30px; margin: 4px 0 0;
+  box-sizing: border-box;
+}
+.embedded-optic .optic-row-actions {
+  display: flex; align-items: center; flex-wrap: wrap;
+  width: fit-content; gap: 4px 16px; margin-top: 6px;
+}
+.embedded-optic .optic-row-actions .check {
+  display: inline-flex; align-items: center; gap: 5px; margin: 0;
+  min-height: 28px; font: var(--control-type);
+}
+.embedded-optic .check input { accent-color: var(--fdy-filter-ink); }
+.embedded-optics :is([data-add-optics], [data-remove-optics], #clear-active, #reset-instrument) {
+  min-height: 28px; padding-inline: 0; justify-self: start; border: 0; color: var(--fdy-secondary); background: transparent;
+}
+.embedded-optics [data-add-optics] { margin-top: 4px; color: var(--fdy-filter-ink); }
+.embedded-optics [data-add-optics]::before { content: "+"; margin-inline-end: 4px; }
+.embedded-optics #load-instrument { background: var(--fdy-filter-fill); color: var(--fdy-filter-ink); border-color: transparent; }
+.embedded-optics #optics-content > .hint { display: none; }
+.embedded-optics #optics-content:has(.embedded-optic[open]) > .hint { display: block; margin: 8px 0; }
+
+#products-page .product-search-row { display: flex; align-items: center; gap: var(--fdy-space-2); }
+.product-search-row .field { flex: 1; min-width: 0; margin: 0; }
+.product-search-row label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.product-search-row button[aria-expanded=true] { background: var(--fdy-filter-fill); color: var(--fdy-filter-ink); }
+#products-page [hidden] { display: none; }
+#products-page .product-filters { margin: 0; align-items: start; gap: 12px; }
+.product-filters fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.product-filters legend { padding: 0; margin-bottom: 4px; font: var(--control-label); }
+.product-filters fieldset > div { max-height: 128px; overflow-y: auto; }
+.product-filters fieldset label { display: flex; align-items: center; gap: 6px; margin: 0; min-height: 26px; font: var(--control-type); }
+.product-filters input, .embedded-product input[type=checkbox] { margin: 0; accent-color: var(--fdy-filter-ink); }
+.product-filters #clear-product-filters { grid-column: 1/-1; justify-self: start; }
+.product-list-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; min-height: 28px; }
+.product-list-heading { display: flex; align-items: baseline; gap: var(--fdy-space-2); }
+.product-list-heading :is(h2, #product-count) { margin: 0; }
+.product-list-heading #product-count { color: var(--fdy-muted); font: var(--control-type); }
+.product-list-actions > [role=status] { margin-inline-end: auto; }
+.product-list-actions span, .embedded-product p { color: var(--fdy-muted); }
+.product-ordering > summary, .embedded-product summary { width: fit-content; cursor: pointer; color: var(--fdy-secondary); }
+.product-ordering .actions { margin-top: 8px; }
+#products-page .embedded-product {
+  grid-template-columns: 44px minmax(0,1fr) auto; align-items: start; gap: 12px; padding: 12px 0;
+}
+.embedded-product > img { width: 44px; height: 44px; object-fit: contain; border-radius: 4px; }
+.embedded-product .product-description { min-width: 0; overflow-wrap: anywhere; }
+.embedded-product .product-description > a { color: var(--fdy-ink); text-decoration: none; font: var(--control-label); }
+.embedded-product .product-description > a:hover { text-decoration: underline; }
+.embedded-product .product-description p { margin: 4px 0; }
+.embedded-product .product-controls { grid-column: auto; display: grid; gap: 4px; justify-items: end; }
+.embedded-product .product-controls > input { width: 16px; height: 16px; margin-block: 2px; }
+.embedded-product .product-controls label { margin: 0; font: var(--control-type); }
+#products-page .embedded-product input[type=number] { display: block; min-width: 0; width: 52px; }
+#foundry-product-materials:empty { display: none; }
+#foundry-product-materials button[data-added] { opacity: 1; border-color: transparent; background: var(--fdy-filter-fill); color: var(--fdy-filter-ink); }
+
+/* In Foundry, the native Spillover tab owns the matrix and its controls. */
+.foundry-native-spillover #spillover-page:not([hidden]) { display: none; }
+.foundry-native-spillover .embedded-optics > summary {
+  min-height: 40px;
+  border-radius: 8px;
+}
+.foundry-native-spillover .embedded-optics > summary:hover {
+  background: var(--fdy-subtle);
+}

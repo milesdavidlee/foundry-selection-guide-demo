@@ -1,0 +1,128 @@
+{
+  "version": 1,
+  "name": "Import QA synthetic configuration",
+  "instrument": "Attune Blue-Violet",
+  "dyes": [
+    {
+      "id": "dye0",
+      "uid": "11001ph8",
+      "visible": true,
+      "ex": true,
+      "em": true,
+      "filter": "mq0qbp8fkemmv822ml1"
+    },
+    {
+      "id": "dye1",
+      "uid": "21235p72",
+      "visible": true,
+      "ex": true,
+      "em": true,
+      "filter": null
+    },
+    {
+      "id": "dye2",
+      "uid": "21422p72",
+      "visible": true,
+      "ex": true,
+      "em": true,
+      "filter": "4mdcqihonxumv822ml1"
+    }
+  ],
+  "lasers": [
+    {
+      "id": "nfcoreb7kqmv822ml1",
+      "name": "Blue",
+      "wavelength": 488,
+      "active": false,
+      "visible": true,
+      "custom": ""
+    },
+    {
+      "id": "0z2fksx0ylpmv822ml1",
+      "name": "Violet",
+      "wavelength": 405,
+      "active": false,
+      "visible": true,
+      "custom": ""
+    }
+  ],
+  "lamps": [],
+  "excitation": [],
+  "emission": [
+    {
+      "id": "mq0qbp8fkemmv822ml1",
+      "name": "Custom",
+      "wavelength": 530,
+      "bandwidth": 30,
+      "visible": true,
+      "custom": "",
+      "designation": "Custom (530/30)",
+      "is_preset": false
+    },
+    {
+      "id": "4mdcqihonxumv822ml1",
+      "name": "Custom",
+      "wavelength": 574,
+      "bandwidth": 26,
+      "visible": true,
+      "custom": "",
+      "designation": "Custom (574/26)",
+      "is_preset": false
+    },
+    {
+      "id": "s1p6uzl0h2bmv822ml1",
+      "name": "Custom",
+      "wavelength": 640,
+      "bandwidth": "LP",
+      "visible": true,
+      "custom": "",
+      "designation": "Custom (640/LP)",
+      "is_preset": false
+    },
+    {
+      "id": "ubxegwi4bgkmv822ml1",
+      "name": "Custom",
+      "wavelength": 450,
+      "bandwidth": 40,
+      "visible": true,
+      "custom": "",
+      "designation": "Custom (450/40)",
+      "is_preset": false
+    },
+    {
+      "id": "mvenx11wnvmv822ml1",
+      "name": "Custom",
+      "wavelength": 522,
+      "bandwidth": 31,
+      "visible": true,
+      "custom": "",
+      "designation": "Custom (522/31)",
+      "is_preset": false
+    },
+    {
+      "id": "y3xpzl6waumv822ml1",
+      "name": "Custom",
+      "wavelength": 603,
+      "bandwidth": 48,
+      "visible": true,
+      "custom": "",
+      "designation": "Custom (603/48)",
+      "is_preset": false
+    }
+  ],
+  "threshold": 20,
+  "view": {
+    "min": 300,
+    "max": 950
+  },
+  "display": {
+    "labels": true,
+    "grid": false,
+    "excitation": true,
+    "emission": true,
+    "lights": true,
+    "filters": true,
+    "normalization": true
+  },
+  "products": {}
+}
